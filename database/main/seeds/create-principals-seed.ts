@@ -10,7 +10,7 @@ interface UserPrincipal extends Principal {
 
 class UserAuthentication extends PasswordAuthentication<UserPrincipal> {}
 
-const seeds: Omit<Principal, 'id' | 'principal_id' | 'create_timestamp'>[] = [
+const seeds: Omit<Principal, 'id' | 'principal_id' | 'created_at'>[] = [
 	{
 		login: 'john.doe@example.com',
 		name: 'John Doe',

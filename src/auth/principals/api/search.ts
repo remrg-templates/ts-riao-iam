@@ -18,7 +18,7 @@ export class SearchPrincipalsEndpoint extends RiaoSearchEndpoint<Principal> {
 		return {
 			login: { column: 'login' },
 			name: { column: 'name' },
-			create_timestamp: { column: 'create_timestamp' },
+			created_at: { column: 'created_at' },
 		};
 	}
 }

@@ -13,7 +13,7 @@ describe('Bearer token authorization', () => {
 			type: 'user',
 			login: 'user@example.com',
 			name: 'Example User',
-			create_timestamp: new Date(),
+			created_at: new Date(),
 			password: '',
 		};
 		vi.spyOn(jwtManager, 'decodeToken').mockResolvedValue({

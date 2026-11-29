@@ -162,7 +162,7 @@ describe('password authentication and RBAC integration', () => {
 		try {
 			await authorization.principalRolesRepo.update({
 				where: { id: assignment.id },
-				set: { deactivate_timestamp: new Date() },
+				set: { deactivated_at: new Date() },
 			});
 
 			const response = await fetch(
