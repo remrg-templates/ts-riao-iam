@@ -141,7 +141,7 @@ describe('password authentication and RBAC integration', () => {
 	});
 
 	it('mounts RBAC without a generic repository registration', async () => {
-		const path = '/api/v1/rbac/roles/roles';
+		const path = '/api/v1/rbac/roles';
 		for (const [token, status] of [
 			[userToken, 403],
 			[adminToken, 200],
