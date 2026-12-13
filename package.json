@@ -22,17 +22,17 @@
 		"npm": ">=10.8.2"
 	},
 	"dependencies": {
-		"@riao/dbal": "^3.8.0",
-		"@riao/postgres": "^3.5.0",
-		"ts-appconfig": "^1.2.0",
+		"@riao/dbal": "^4.0.1",
+		"@riao/postgres": "^4.0.0",
+		"ts-appconfig": "^1.3.0",
 		"ts-async-bootstrap": "^2.1.0",
 		"ts-error-handler": "^1.0.2",
 		"ts-tiny-log": "^1.1.1"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
-		"@riao/cli": "^3.0.1",
-		"@types/node": "^22.19.17",
+		"@riao/cli": "^4.0.1",
+		"@types/node": "^22.20.8",
 		"@typescript-eslint/eslint-plugin": "^8.57.2",
 		"@typescript-eslint/parser": "^8.57.2",
 		"@vitest/coverage-v8": "^4.1.2",
