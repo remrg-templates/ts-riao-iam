@@ -6,7 +6,7 @@ import RoleSeed from '../../database/main/seeds/create-authorization-roles';
 import CreatePrincipalsSeed from '../../database/main/seeds/create-principals-seed';
 import { Server } from '@/api/server';
 import { jwtManager } from '@/auth/auth.service';
-import { testEnv } from '../test-env';
+import { env } from '@/env';
 
 class TestServer extends Server {
 	get url(): string {
@@ -44,7 +44,7 @@ describe('password authentication and RBAC integration', () => {
 		await maindb.init({
 			connectionOptions: {
 				...maindb.env,
-				database: testEnv.TEST_DB_NAME,
+				database: env.MAIN_DB_NAME,
 			},
 		});
 		authorization = new RbacAuthorization({ db: maindb });

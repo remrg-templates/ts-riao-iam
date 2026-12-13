@@ -1,5 +1,5 @@
 import { maindb } from '../database/main';
-import { testEnv } from '../test/test-env';
+import { env } from '@/env';
 
 // Add this flag to run app's register/teardown
 export const bootstrap = true;
@@ -9,6 +9,6 @@ export const bootstrap = true;
  */
 export default async function example(): Promise<void> {
 	await maindb.getDataDefinitionRepository().createDatabase({
-		name: testEnv.TEST_DB_NAME,
+		name: env.MAIN_DB_NAME,
 	});
 }
