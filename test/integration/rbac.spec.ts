@@ -27,20 +27,11 @@ describe('password authentication and RBAC integration', () => {
 	}
 
 	beforeAll(async () => {
-		//await maindb.configureFromEnv();
-		await maindb.init();
-
 		authorization = new RbacAuthorization({ db: maindb });
 		const admin = await login('john.doe@example.com');
 		adminToken = admin.token;
 		adminId = admin.id;
 		userToken = (await login('jane.smith@example.com')).token;
-	});
-
-	afterAll(async () => {
-		if (maindb.isLoaded) {
-			await maindb.disconnect();
-		}
 	});
 
 	it('seeds roles, permissions, and user-role links separately', async () => {
