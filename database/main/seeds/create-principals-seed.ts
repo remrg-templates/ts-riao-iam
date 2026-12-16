@@ -1,7 +1,7 @@
 import { Seed } from '@riao/dbal/seed';
 import { PasswordAuthentication } from '@riao/authn-password';
 import { Principal } from '@riao/iam/auth';
-import { RbacAuthorization } from '@riao/authz-rbac';
+import { authorization } from '@/auth';
 
 interface UserPrincipal extends Principal {
 	login: string;
@@ -30,7 +30,6 @@ const seeds: Omit<Principal, 'id' | 'principal_id' | 'created_at'>[] = [
 
 export default class CreatePrincipalsSeed extends Seed {
 	override async up(): Promise<void> {
-		const authorization = new RbacAuthorization({ db: this.db });
 		const authService = new UserAuthentication({ db: this.db });
 		const administratorRole = await authorization.rolesRepo.findOne({
 			where: { name: 'administrator' },

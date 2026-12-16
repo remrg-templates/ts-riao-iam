@@ -3,6 +3,7 @@ import { Principal } from '@riao/iam/auth';
 import { isTokenValidationError, Jwt } from '@riao/crypto';
 import { maindb } from '../../database/main';
 import { env } from '../env';
+import { RbacAuthorization } from '@riao/authz-rbac';
 
 export interface UserPrincipal extends Principal {
 	login: string;
@@ -12,6 +13,8 @@ export interface UserPrincipal extends Principal {
 class UserAuthentication extends PasswordAuthentication<UserPrincipal> {}
 
 export const authService = new UserAuthentication({ db: maindb });
+
+export const authorization = new RbacAuthorization({ db: maindb });
 
 export const jwtManager = new Jwt({
 	secret: env.JWT_SECRET,

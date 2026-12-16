@@ -1,7 +1,6 @@
 import { RiaoRouter } from '@riao/rest';
 import { BearerAuthenticationScheme, RestServer } from 'api-machine';
-import { RbacAuthorization } from '@riao/authz-rbac';
-import { maindb } from '../../database/main';
+import { authorization } from '@/auth';
 import { checkAccessToken } from '../auth/auth.service';
 import { env } from '../env';
 import { ApiRouter } from './router';
@@ -28,7 +27,7 @@ export class Server extends RestServer {
 			authentication: new BearerAuthenticationScheme({
 				checkToken: checkAccessToken,
 			}),
-			authorizer: new RbacAuthorization({ db: maindb }),
+			authorizer: authorization,
 		});
 	}
 }

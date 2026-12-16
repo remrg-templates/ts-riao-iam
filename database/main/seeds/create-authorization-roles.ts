@@ -1,9 +1,8 @@
 import { Seed } from '@riao/dbal/seed';
-import { RbacAuthorization } from '@riao/authz-rbac';
+import { authorization } from '@/auth';
 
 export default class CreateAuthorizationRoles extends Seed {
 	override async up(): Promise<void> {
-		const authorization = new RbacAuthorization({ db: this.db });
 		const roleId = await authorization.role({
 			name: 'administrator',
 			description: 'Manage principals, passwords, and RBAC',

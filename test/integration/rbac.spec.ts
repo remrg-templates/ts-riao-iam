@@ -1,6 +1,5 @@
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { RbacAuthorization } from '@riao/authz-rbac';
-import { maindb } from '../../database/main';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { authorization } from '@/auth';
 import { jwtManager } from '@/auth/auth.service';
 import { env } from '@/env';
 
@@ -11,7 +10,6 @@ describe('password authentication and RBAC integration', () => {
 	let adminToken: string;
 	let userToken: string;
 	let adminId: string;
-	let authorization: RbacAuthorization;
 
 	async function login(login: string): Promise<{ token: string; id: string }> {
 		const response = await fetch(`${url}/api/v1/auth/login`, {
@@ -27,7 +25,6 @@ describe('password authentication and RBAC integration', () => {
 	}
 
 	beforeAll(async () => {
-		authorization = new RbacAuthorization({ db: maindb });
 		const admin = await login('john.doe@example.com');
 		adminToken = admin.token;
 		adminId = admin.id;
