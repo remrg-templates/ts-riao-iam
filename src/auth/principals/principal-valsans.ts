@@ -22,7 +22,7 @@ export const principalValSans = {
 	type: new ComposedValSan([
 		new TrimSanitizer(),
 		new EnumValidator({
-			allowedValues: ['user', 'service-account'],
+			allowedValues: ['user', 'service', 'system', 'bot'],
 		}),
 	]),
 };
